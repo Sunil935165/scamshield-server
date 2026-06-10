@@ -21,7 +21,7 @@ app.post("/analyse", async (req, res) => {
         max_tokens: 1024,
         messages: [{
           role: "user",
-          content: "Analyse this " + contentType + " for scams. Respond ONLY in JSON with these keys: riskPercentage (number 0-100), classification (exactly Likely Scam or Unlikely Scam), scamType (string), simpleExplanation (string in plain English), detailedExplanation (string), immediateActions (array of 3-4 strings), preventionTips (array of 3 strings). Message: " + text
+          content: "Analyse this " + contentType + " for scams. Respond ONLY in JSON with these keys: riskPercentage (number 0-100), classification (exactly Likely Scam or Unlikely Scam), scamType (string), simpleExplanation (string in plain English for elderly Australians), detailedExplanation (string), immediateActions (array of 3-4 strings), preventionTips (array of 3 strings). Message: " + text
         }]
       },
       {
@@ -42,4 +42,11 @@ app.post("/analyse", async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3001;
+
+setInterval(() => {
+  const https = require("https");
+  https.get("https://scamshield-server.onrender.com/");
+  console.log("Keep alive ping sent");
+}, 14 * 60 * 1000);
+
 app.listen(PORT, () => console.log("Server running on port " + PORT));
